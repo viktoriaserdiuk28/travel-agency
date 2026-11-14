@@ -195,7 +195,6 @@
 
 .hotel-container-filter-price,
 .tour-container-filter-price,
-.tour-container-filte-age,
 .tour-container-filter-duration {
   display: flex;
   gap: 20px;
@@ -203,13 +202,13 @@
 
 .hotel-container-filter-price,
 .tour-container-filter-price,
-.tour-container-filte-age {
+.tour-container-filter-age {
   justify-content: center;
 }
 
 .hotel-container-filter-price input,
 .tour-container-filter-price input,
-.tour-container-filte-age input,
+.tour-container-filter-age input,
 .tour-container-filter-duration input {
   padding: 5px;
   border: 1px solid #5384c0;
@@ -221,7 +220,7 @@
 
 .hotel-container-filter-price input:focus,
 .tour-container-filter-price input:focus,
-.tour-container-filte-age input:focus,
+.tour-container-filter-age input:focus,
 .tour-container-filter-duration input:focus {
   outline: none;
 }
@@ -234,6 +233,26 @@
   border-radius: 20px;
   font-weight: 600;
 }
-.hotel-container-filter-price input[type="number"]::-webkit-inner-spin-button {
+.hotel-container-filter-price input[type="number"]::-webkit-inner-spin-button,
+.tour-container-filter-price input[type="number"]::-webkit-inner-spin-button,
+.tour-container-filter-age input[type="number"]::-webkit-inner-spin-button,
+.tour-container-filter-duration
+  input[type="number"]::-webkit-inner-spin-button {
   appearance: none;
+}
+.filter-hotels-no-results,
+.filter-tours-no-results {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-weight: 600;
+  font-family: Poppins, sans-serif;
+  font-size: 22px;
+  align-items: center;
+  min-height: 400px;
+}
+.filter-hotels-no-results img,
+.filter-tours-no-results img {
+  width: 40px;
+  height: 40px;
 }

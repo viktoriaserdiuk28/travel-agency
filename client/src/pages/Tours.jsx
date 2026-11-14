@@ -4,6 +4,7 @@ import { useState } from "react";
 import "./hotelsTours.css";
 import Modal from "react-modal";
 import Select from "react-select";
+import notFound from "../assets/icons/notFound.png";
 
 function Tours({
   initialTours,
@@ -23,8 +24,7 @@ function Tours({
   const [tourData, setTourData] = useState({
     min_price: "",
     max_price: "",
-    min_age: "",
-    max_age: "",
+    age: "",
     duration: "",
   });
 
@@ -37,8 +37,41 @@ function Tours({
   const [amountOfTravelers, setAmountOfTravelers] = useState(Number(travelers));
   const [selectedCountryTours, setSelectedCountryTours] =
     useState(allCountries);
+
+  const [tourFilter, setTourFilter] = useState({
+    amountOfTravelers: Number(travelers),
+    selectedCountryTours: selectedCountryTours,
+    min_price: "",
+    max_price: "",
+    age: "",
+    duration: "",
+  });
+
+  const [tourSort, setTourSort] = useState("null");
+  const [searchTourName, setSearchTourName] = useState("");
+
+  function handleSearchTourName(value) {
+    setSearchTourName(value);
+  }
+
+  function handleApplyTourFilter(e) {
+    e.preventDefault();
+    setTourFilter({
+      amountOfTravelers: amountOfTravelers,
+      selectedCountryTours: selectedCountryTours,
+      min_price: tourData.min_price,
+      max_price: tourData.max_price,
+      age: tourData.age,
+      duration: tourData.duration,
+    });
+  }
+
   function handleCountryTours(selectedValue) {
     setSelectedCountryTours(selectedValue);
+  }
+
+  function handleSortTourData(value) {
+    setTourSort(value);
   }
 
   const tourCountryOptions = [
@@ -54,16 +87,21 @@ function Tours({
 
   function handleAddTraveler(e) {
     e.preventDefault();
-    if (amountOfTravelers < 10) {
+    if (amountOfTravelers < 20) {
       setAmountOfTravelers((prev) => prev + 1);
     }
   }
   function handleDeleteTraveler(e) {
     e.preventDefault();
-    if (amountOfTravelers > 1) {
+    if (amountOfTravelers > 0) {
       setAmountOfTravelers((prev) => prev - 1);
     }
   }
+
+  function handleModalIsOpen() {
+    setModalIsOpen(true);
+  }
+
   function handleToursDelete(id) {
     fetch(`http://localhost:3000/tours/${id}`, { method: "DELETE" }).then(
       (res) => {
@@ -75,34 +113,101 @@ function Tours({
       },
     );
   }
-  function handleModalIsOpen() {
-    setModalIsOpen(true);
-  }
 
-  function handleToursFilter(e) {
-    e.preventDefault();
-  }
+  const toursWithRating = initialTours.map((tours) => {
+    const tourReviews = reviewsData.filter(
+      (review) => review.tour_id === tours.id,
+    );
+
+    const tourAverageRating =
+      tourReviews.length > 0
+        ? tourReviews.reduce((acc, curr) => acc + curr.rating, 0) /
+          tourReviews.length
+        : null;
+
+    return { ...tours, tourAverageRating: tourAverageRating };
+  });
+
+  const searchTours =
+    searchTourName.length > 0
+      ? toursWithRating.filter((tour) => tour.name.includes(searchTourName))
+      : toursWithRating;
+
+  const sortedTours =
+    tourSort === "priceFromHighToLow"
+      ? [...searchTours].sort((a, b) => b.price - a.price)
+      : tourSort === "priceFromLowToHigh"
+        ? [...searchTours].sort((a, b) => a.price - b.price)
+        : tourSort === "ratingFromHighToLow"
+          ? [...searchTours].sort(
+              (a, b) => b.tourAverageRating - a.tourAverageRating,
+            )
+          : tourSort === "ratingFromLowToHigh"
+            ? [...searchTours].sort(
+                (a, b) => a.tourAverageRating - b.tourAverageRating,
+              )
+            : tourSort === "groupSizeFromLargeToSmall"
+              ? [...searchTours].sort((a, b) => b.group_size - a.group_size)
+              : tourSort === "groupSizeFromSmallToLarge"
+                ? [...searchTours].sort((a, b) => a.group_size - b.group_size)
+                : [...searchTours];
+
+  const filteredTours = sortedTours.filter(
+    (tour) =>
+      tourFilter.amountOfTravelers <= tour.group_size &&
+      (tourFilter.selectedCountryTours.length === 0
+        ? true
+        : tourFilter.selectedCountryTours.some(
+            (country) => country.value === tour.country,
+          )) &&
+      (tourFilter.min_price === ""
+        ? true
+        : Number(tour.price) >= Number(tourFilter.min_price)) &&
+      (tourFilter.max_price === ""
+        ? true
+        : Number(tour.price) <= Number(tourFilter.max_price)) &&
+      (tourFilter.duration === ""
+        ? true
+        : Number(tourFilter.duration) === Number(tour.duration)) &&
+      (tourFilter.age === ""
+        ? true
+        : Number(tourFilter.age) >= Number(tour.min_age) &&
+          Number(tourFilter.age) <= Number(tour.max_age)),
+  );
 
   return (
     <div className="tours-container">
       <div className="tour-container-sort-search">
         <div className="tours-container-sort">
-          <select>
-            <option>Price (from high to low)</option>
-            <option>Price (from low to high)</option>
-            <option>Rating (from high to low)</option>
-            <option>Rating (from low to high)</option>
-            <option>Group size (from large to small)</option>
-            <option>Group size (from small to large)</option>
+          <select onChange={(e) => handleSortTourData(e.target.value)}>
+            <option value="null">Sort tours</option>
+            <option value="priceFromHighToLow">Price (from high to low)</option>
+            <option value="priceFromLowToHigh">Price (from low to high)</option>
+            <option value="ratingFromHighToLow">
+              Rating (from high to low)
+            </option>
+            <option value="ratingFromLowToHigh">
+              Rating (from low to high)
+            </option>
+            <option value="groupSizeFromLargeToSmall">
+              Group size (from large to small)
+            </option>
+            <option value="groupSizeFromSmallToLarge">
+              Group size (from small to large)
+            </option>
           </select>
         </div>
         <div className="tours-container-search">
-          <input type="search" />
+          <input
+            type="search"
+            value={searchTourName}
+            onChange={(e) => handleSearchTourName(e.target.value)}
+          />
         </div>
       </div>
       <div className="tour-container">
         <div className="tour-container-filter">
-          <form onSubmit={(e) => handleToursFilter(e)}>
+          <form onSubmit={(e) => handleApplyTourFilter(e)}>
             <div>
               <p>Selected country</p>
               <Select
@@ -163,31 +268,18 @@ function Tours({
                 </div>
               </div>
             </div>
-            <div className="tour-container-filte-ages">
-              <p>Age</p>
-              <div className="tour-container-filte-age">
-                <div>
-                  <p>Minimum (1)</p>
-                  <input
-                    type="number"
-                    value={tourData.min_age}
-                    name="min_age"
-                    onChange={(e) =>
-                      handleTourData(e.target.value, e.target.name)
-                    }
-                  />
-                </div>
-                <div>
-                  <p>Maximum (100)</p>
-                  <input
-                    type="number"
-                    value={tourData.max_age}
-                    name="max_age"
-                    onChange={(e) =>
-                      handleTourData(e.target.value, e.target.name)
-                    }
-                  />
-                </div>
+
+            <div className="tour-container-filter-age">
+              <div>
+                <p>Age</p>
+                <input
+                  type="number"
+                  value={tourData.age}
+                  name="age"
+                  onChange={(e) =>
+                    handleTourData(e.target.value, e.target.name)
+                  }
+                />
               </div>
             </div>
             <button className="tour-container-filter-apply-button">
@@ -197,16 +289,8 @@ function Tours({
         </div>
 
         <div className="tour-container-tour-card">
-          {initialTours.map((tours) => {
-            const tourReviews = reviewsData.filter(
-              (review) => review.tour_id === tours.id,
-            );
-            const tourAverageRating =
-              tourReviews.length > 0
-                ? tourReviews.reduce((acc, curr) => acc + curr.rating, 0) /
-                  tourReviews.length
-                : null;
-            return (
+          {filteredTours.length !== 0 ? (
+            filteredTours.map((tours) => (
               <TourCard
                 key={tours.id}
                 name={tours.name}
@@ -217,7 +301,7 @@ function Tours({
                 price={tours.price}
                 duration={tours.duration}
                 image_url={tours.image_url}
-                tourAverageRating={tourAverageRating}
+                tourAverageRating={tours.tourAverageRating}
                 handleAddNewFavoriteTour={() =>
                   handleAddNewFavoriteTour(tours.id)
                 }
@@ -282,8 +366,13 @@ function Tours({
                   </div>
                 </div>
               </TourCard>
-            );
-          })}
+            ))
+          ) : (
+            <div className="filter-tours-no-results">
+              <p>No tours matching your request were found</p>
+              <img src={notFound} alt="no results" />
+            </div>
+          )}
         </div>
       </div>
     </div>

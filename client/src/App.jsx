@@ -250,6 +250,7 @@ function App() {
                 hoveredRating={hoveredRating}
                 setStarRating={setStarRating}
                 setHoveredRating={setHoveredRating}
+                setReviewsData={setReviewsData}
               />
             }
           />

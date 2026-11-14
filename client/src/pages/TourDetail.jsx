@@ -11,6 +11,7 @@ function TourDetail({
   hoveredRating,
   setStarRating,
   setHoveredRating,
+  setReviewsData,
 }) {
   const { id } = useParams();
   const [tourReviews, setTourReviews] = useState([]);
@@ -39,6 +40,7 @@ function TourDetail({
       })
       .then((data) => {
         setTourReviews((prevReview) => [...prevReview, data]);
+        setReviewsData((prevReview) => [...prevReview, data]);
         setStarRating(null);
         setNewReviewText("");
       })

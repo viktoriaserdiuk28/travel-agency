@@ -4,6 +4,7 @@ import "./hotelsTours.css";
 import Select from "react-select";
 import { useState } from "react";
 import Modal from "react-modal";
+import notFound from "../assets/icons/notFound.png";
 
 function Hotels({
   initialHotels,
@@ -42,8 +43,14 @@ function Hotels({
   });
 
   const [hotelSort, setHotelSort] = useState("null");
+  const [searchHotelName, setSearchHotelName] = useState("");
 
-  function handleApplyHotelFilter() {
+  function handleSearchHotelName(value) {
+    setSearchHotelName(value);
+  }
+
+  function handleApplyHotelFilter(e) {
+    e.preventDefault();
     setHotelFilter({
       amountOfGuests: amountOfGuests,
       selectedCityHotels: selectedCityHotels,
@@ -105,9 +112,6 @@ function Hotels({
       });
   }
 
-  function handleHotelsFilter(e) {
-    e.preventDefault();
-  }
   const hotelsWithRating = initialHotels.map((hotels) => {
     const hotelReviews = reviewsData.filter(
       (review) => review.hotel_id === hotels.id,
@@ -122,20 +126,25 @@ function Hotels({
     return { ...hotels, hotelAverageRating: hotelAverageRating };
   });
 
+  const searchHotels =
+    searchHotelName.length > 0
+      ? hotelsWithRating.filter((hotel) => hotel.name.includes(searchHotelName))
+      : hotelsWithRating;
+
   const sortedHotels =
     hotelSort === "priceFromHighToLow"
-      ? [...hotelsWithRating].sort((a, b) => b.price - a.price)
+      ? [...searchHotels].sort((a, b) => b.price - a.price)
       : hotelSort === "priceFromLowToHigh"
-        ? [...hotelsWithRating].sort((a, b) => a.price - b.price)
+        ? [...searchHotels].sort((a, b) => a.price - b.price)
         : hotelSort === "ratingFromHighToLow"
-          ? [...hotelsWithRating].sort(
+          ? [...searchHotels].sort(
               (a, b) => b.hotelAverageRating - a.hotelAverageRating,
             )
           : hotelSort === "ratingFromLowToHigh"
-            ? [...hotelsWithRating].sort(
+            ? [...searchHotels].sort(
                 (a, b) => a.hotelAverageRating - b.hotelAverageRating,
               )
-            : [...hotelsWithRating];
+            : [...searchHotels];
 
   const filteredHotels = sortedHotels.filter(
     (hotel) =>
@@ -170,12 +179,16 @@ function Hotels({
           </select>
         </div>
         <div className="hotels-container-search">
-          <input type="search" />
+          <input
+            type="search"
+            value={searchHotelName}
+            onChange={(e) => handleSearchHotelName(e.target.value)}
+          />
         </div>
       </div>
       <div className="hotel-container">
         <div className="hotel-container-filter">
-          <form onSubmit={(e) => handleHotelsFilter(e)}>
+          <form onSubmit={(e) => handleApplyHotelFilter(e)}>
             <div>
               <p>Selected cities</p>
               <Select
@@ -224,7 +237,6 @@ function Hotels({
             </div>
 
             <button
-              onClick={handleApplyHotelFilter}
               className="hotel-container-filter-apply-button"
             >
               Apply filters
@@ -233,81 +245,88 @@ function Hotels({
         </div>
 
         <div className="hotel-container-hotel-card">
-          {filteredHotels.map((hotels) => (
-            <HotelCard
-              key={hotels.id}
-              name={hotels.name}
-              country={hotels.country}
-              city={hotels.city}
-              image_url={hotels.image_url}
-              price={hotels.price}
-              max_guests={hotels.max_guests}
-              hotelAverageRating={hotels.hotelAverageRating}
-              variant="catalog"
-              handleAddNewFavoriteHotel={() =>
-                handleAddNewFavoriteHotel(hotels.id)
-              }
-              favoriteHotels={favoriteHotels}
-              favoriteHotelsId={hotels.id}
-              handleDeleteFavoriteHotel={() =>
-                handleDeleteFavoriteHotel(hotels.id)
-              }
-              type="hotel"
-            >
-              <div className="hotel-card-buttons">
-                <div className="hotel-card-delete-button">
-                  <button
-                    onClick={() => {
-                      setDeletionId(hotels.id);
-                      handleModalIsOpen();
-                    }}
-                  >
-                    Delete
-                  </button>
-                </div>
-                {deletionId !== null && deletionId === hotels.id && (
-                  <Modal
-                    className="hotel-modal"
-                    overlayClassName="modal-overlay"
-                    isOpen={modalIsOpen}
-                  >
-                    <div>
-                      <p>Are you sure you want to delete this hotel?</p>
-                    </div>
-                    <div className="modal-buttons">
-                      <button
-                        className="modal-delete-button"
-                        onClick={() => {
-                          handleDeleteHotels(deletionId);
-                          setDeletionId(null);
-                        }}
-                      >
-                        Delete
-                      </button>
-                      <button
-                        className="modal-cancel-button"
-                        onClick={() => {
-                          setDeletionId(null);
-                          setModalIsOpen(false);
-                        }}
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  </Modal>
-                )}
+          {filteredHotels.length !== 0 ? (
+            filteredHotels.map((hotels) => (
+              <HotelCard
+                key={hotels.id}
+                name={hotels.name}
+                country={hotels.country}
+                city={hotels.city}
+                image_url={hotels.image_url}
+                price={hotels.price}
+                max_guests={hotels.max_guests}
+                hotelAverageRating={hotels.hotelAverageRating}
+                variant="catalog"
+                handleAddNewFavoriteHotel={() =>
+                  handleAddNewFavoriteHotel(hotels.id)
+                }
+                favoriteHotels={favoriteHotels}
+                favoriteHotelsId={hotels.id}
+                handleDeleteFavoriteHotel={() =>
+                  handleDeleteFavoriteHotel(hotels.id)
+                }
+                type="hotel"
+              >
+                <div className="hotel-card-buttons">
+                  <div className="hotel-card-delete-button">
+                    <button
+                      onClick={() => {
+                        setDeletionId(hotels.id);
+                        handleModalIsOpen();
+                      }}
+                    >
+                      Delete
+                    </button>
+                  </div>
+                  {deletionId !== null && deletionId === hotels.id && (
+                    <Modal
+                      className="hotel-modal"
+                      overlayClassName="modal-overlay"
+                      isOpen={modalIsOpen}
+                    >
+                      <div>
+                        <p>Are you sure you want to delete this hotel?</p>
+                      </div>
+                      <div className="modal-buttons">
+                        <button
+                          className="modal-delete-button"
+                          onClick={() => {
+                            handleDeleteHotels(deletionId);
+                            setDeletionId(null);
+                          }}
+                        >
+                          Delete
+                        </button>
+                        <button
+                          className="modal-cancel-button"
+                          onClick={() => {
+                            setDeletionId(null);
+                            setModalIsOpen(false);
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </Modal>
+                  )}
 
-                <div>
-                  <Link
-                    className="hotel-card-details-link"
-                    to={`/hotels/${hotels.id}`}
-                  >
-                    View details
-                  </Link>
+                  <div>
+                    <Link
+                      className="hotel-card-details-link"
+                      to={`/hotels/${hotels.id}`}
+                    >
+                      View details
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </HotelCard>
-          ))}
+              </HotelCard>
+            ))
+          ) : (
+            <div className="filter-hotels-no-results">
+              <p>No hotels matching your request were found</p>
+              <img src={notFound} alt="no results" />
+            </div>
+          )}
         </div>
       </div>
     </div>
