@@ -2,6 +2,10 @@
   padding: 55px 117px 0 117px;
   min-height: 100vh;
 }
+.top-rated-tours {
+  display: flex;
+  flex-direction: column;
+}
 .main-text {
   margin: 0 0 40px 0;
 }
@@ -131,9 +135,10 @@
 
 /*---------------------------why choose us------------------*/
 .why-choose-us-container {
-  margin: 50px 0 100px 0;
+  margin: 70px 0 50px 0;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 100px;
 }
 .why-choose-us-container-img {
   width: 611px;
@@ -172,6 +177,9 @@
 }
 .why-choose-us-container-info {
   margin: 66px 0 0 0;
+}
+.trending-destination-container {
+  padding: 50px 0 0 0;
 }
 .why-choose-us-container-img-rate p,
 .why-choose-us-container-info-title h2,
@@ -275,7 +283,7 @@
 
 /*--------------reviews----------------*/
 .reviews-container {
-  margin: 100px 0 0 0;
+  margin: 50px 0 0 0;
 }
 .reviews-container-info {
   display: flex;

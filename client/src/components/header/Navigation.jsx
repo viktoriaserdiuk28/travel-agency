@@ -5,7 +5,7 @@ import Heart from "../../assets/icons/favourite.svg";
 import Avatar from "../../assets/icons/avatar.svg";
 import "./navigation.css";
 
-function Navigation() {
+function Navigation({ userStatus }) {
   return (
     <div className="navigation-container">
       <div className="header-logo">
@@ -26,46 +26,55 @@ function Navigation() {
         </ul>
       </div>
       <div className="navigation-button">
-        <Link to="/favorites">
-          <img
-            src={Heart}
-            alt="avatar"
-            className="navigation-favorites-heart"
-          />
-        </Link>
-        <Button
-          textColor="#283841"
-          height="50px"
-          width="50px"
-          fontSize="16px"
-          borderRadius="10px"
-          fontWeight="600"
-        >
-          <Link to="/profile">
-            <img src={Avatar} alt="avatar" />
-          </Link>
-        </Button>
-        {/* <Button
-          textColor="#283841"
-          height="48px"
-          width="132px"
-          fontSize="16px"
-          borderRadius="10px"
-          fontWeight="600"
-        >
-          Sign in
-        </Button>
-        <Button
-          textColor="#FFFFFF"
-          bgColor="#C08B7D"
-          height="48px"
-          width="132px"
-          fontSize="16px"
-          borderRadius="10px"
-          fontWeight="600"
-        >
-          Sign up
-        </Button> */}
+        {userStatus === "loading" ? (
+          <p>loading</p>
+        ) : userStatus === "authenticated" ? (
+          <div>
+            <Link to="/favorites">
+              <img
+                src={Heart}
+                alt="avatar"
+                className="navigation-favorites-heart"
+              />
+            </Link>
+            <Button
+              textColor="#283841"
+              height="50px"
+              width="50px"
+              fontSize="16px"
+              borderRadius="10px"
+              fontWeight="600"
+            >
+              <Link to="/profile">
+                <img src={Avatar} alt="avatar" />
+              </Link>
+            </Button>
+          </div>
+        ) : (
+          <div>
+            <Button
+              textColor="#283841"
+              height="48px"
+              width="132px"
+              fontSize="16px"
+              borderRadius="10px"
+              fontWeight="600"
+            >
+              <Link to="/login">Log in</Link>
+            </Button>
+            <Button
+              textColor="#FFFFFF"
+              bgColor="#C08B7D"
+              height="48px"
+              width="132px"
+              fontSize="16px"
+              borderRadius="10px"
+              fontWeight="600"
+            >
+              <Link to="/register">Sign up</Link>
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

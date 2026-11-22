@@ -120,6 +120,7 @@ function ChooseDestination({ initialHotels, initialTours }) {
           <div className="hotel-option">
             <form onSubmit={(e) => handleHotelSearch(e)}>
               <Select
+                className="hotel-option-select"
                 isMulti
                 options={hotelCityOptions}
                 value={selectedCityHotels}
@@ -140,7 +141,7 @@ function ChooseDestination({ initialHotels, initialTours }) {
                 textColor="#fff"
                 bgColor="#C08B7D"
                 height="48px"
-                width="186px"
+                width="280px"
                 fontSize="16px"
                 borderRadius="8px"
                 fontFamily="Poppins, sans-serif"
@@ -155,6 +156,7 @@ function ChooseDestination({ initialHotels, initialTours }) {
           <div className="tour-option">
             <form onSubmit={(e) => handleTourSearch(e)}>
               <Select
+                className="tour-option-select"
                 isMulti
                 options={tourCountryOptions}
                 value={selectedCountryTours}
@@ -175,7 +177,7 @@ function ChooseDestination({ initialHotels, initialTours }) {
                 textColor="#fff"
                 bgColor="#C08B7D"
                 height="48px"
-                width="186px"
+                width="280px"
                 fontSize="16px"
                 borderRadius="8px"
                 fontFamily="Poppins, sans-serif"

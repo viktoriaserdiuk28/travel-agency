@@ -7,8 +7,8 @@ function Header({ initialHotels, initialTours }) {
     <div className="header-container">
       <div className="header-container-main-info">
         <h1>
-          Discover the world. <br />
-          Create unforgettable memories.
+          Discover the world<br />
+          Create unforgettable memories
         </h1>
         <p>
           Find the perfect destination for your next adventure. Explore amazing

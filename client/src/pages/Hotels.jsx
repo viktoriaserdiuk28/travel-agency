@@ -182,6 +182,7 @@ function Hotels({
           <input
             type="search"
             value={searchHotelName}
+            placeholder="Hotel name..."
             onChange={(e) => handleSearchHotelName(e.target.value)}
           />
         </div>
@@ -236,9 +237,7 @@ function Hotels({
               </div>
             </div>
 
-            <button
-              className="hotel-container-filter-apply-button"
-            >
+            <button className="hotel-container-filter-apply-button">
               Apply filters
             </button>
           </form>

@@ -11,10 +11,12 @@ function Button({
   className,
   fontFamily,
   border,
+  type = "button",
 }) {
   return (
     <>
       <button
+        type={type}
         className={className}
         style={{
           backgroundColor: bgColor,

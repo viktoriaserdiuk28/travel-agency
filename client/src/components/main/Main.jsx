@@ -60,44 +60,45 @@ function Main({
     .slice(0, 4);
 
   return (
-    <>
-      <div className="main-text">
-        <p className="main-title">Top-rated tours for your next adventure</p>
-        <p className="main-subtitle">
-          Explore our most popular tours, loved by travelers for their
-          unforgettable experiences. Find your next adventure and discover
-          amazing destinations around the world.
-        </p>
+    <div>
+      <div className="top-rated-tours">
+        <div className="main-text">
+          <p className="main-title">Top-rated tours for your next adventure</p>
+          <p className="main-subtitle">
+            Explore our most popular tours, loved by travelers for their
+            unforgettable experiences. Find your next adventure and discover
+            amazing destinations around the world.
+          </p>
+        </div>
+        <div className="hotel-tour-output">
+          {highestRatingTour.map((tours) => (
+            <Link to={`/tours/${tours.id}`}>
+              <TourCard
+                key={tours.id}
+                name={tours.name}
+                country={tours.country}
+                groupSize={tours.groupSize}
+                minAge={tours.min_age}
+                maxAge={tours.max_age}
+                price={tours.price}
+                duration={tours.duration}
+                image_url={tours.image_url}
+                tourAverageRating={tours.tourAverageRating}
+                handleAddNewFavoriteTour={() =>
+                  handleAddNewFavoriteTour(tours.id)
+                }
+                variant="featured"
+                favoriteTours={favoriteTours}
+                favoriteToursId={tours.id}
+                handleDeleteFavoriteTour={() =>
+                  handleDeleteFavoriteTour(tours.id)
+                }
+                type="tour"
+              />
+            </Link>
+          ))}
+        </div>
       </div>
-      <div className="hotel-tour-output">
-        {highestRatingTour.map((tours) => (
-          <Link to={`/tours/${tours.id}`}>
-            <TourCard
-              key={tours.id}
-              name={tours.name}
-              country={tours.country}
-              groupSize={tours.groupSize}
-              minAge={tours.min_age}
-              maxAge={tours.max_age}
-              price={tours.price}
-              duration={tours.duration}
-              image_url={tours.image_url}
-              tourAverageRating={tours.tourAverageRating}
-              handleAddNewFavoriteTour={() =>
-                handleAddNewFavoriteTour(tours.id)
-              }
-              variant="featured"
-              favoriteTours={favoriteTours}
-              favoriteToursId={tours.id}
-              handleDeleteFavoriteTour={() =>
-                handleDeleteFavoriteTour(tours.id)
-              }
-              type="tour"
-            />
-          </Link>
-        ))}
-      </div>
-
       <WhyChooseUs />
       <div className="hotel-tour-output">
         {highestRatingHotel.map((hotels) => (
@@ -129,7 +130,7 @@ function Main({
       <TrendingDestination />
       <Reviews />
       <Footer />
-    </>
+    </div>
   );
 }
 export default Main;

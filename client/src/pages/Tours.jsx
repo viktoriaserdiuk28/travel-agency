@@ -201,6 +201,7 @@ function Tours({
           <input
             type="search"
             value={searchTourName}
+            placeholder="Tour name..."
             onChange={(e) => handleSearchTourName(e.target.value)}
           />
         </div>

@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Star from "../components/common/Star";
-import Navigation from "../components/header/Navigation";
+// import Navigation from "../components/header/Navigation";
 import "./hotelTourDetail.css";
 import Button from "../components/common/Button.jsx";
 import Review from "../components/main/Review.jsx";
@@ -79,9 +79,9 @@ function HotelDetail({
 
   return (
     <div className="hotel-detail-container">
-      <div className="hotel-detail-container-navigation">
+      {/* <div className="hotel-detail-container-navigation">
         <Navigation />
-      </div>
+      </div> */}
 
       <div className="hotel-detail-container-information">
         <div className="hotel-detail-container-img">

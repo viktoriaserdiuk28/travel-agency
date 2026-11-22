@@ -7,13 +7,14 @@ const {
   deleteFavoriteTour,
   deleteFavoriteHotel,
 } = require("../controllers/favoriteController");
-const route = express.Router();
+const { auth } = require("../middleware/auth");
+const router = express.Router();
 
-route.get("/favorites/hotels", getFavoriteHotel);
-route.get("/favorites/tours", getFavoriteTour);
-route.post("/favorites/tours", postFavoriteTour);
-route.post("/favorites/hotels", postFavoriteHotel);
-route.delete("/favorites/hotels/:id", deleteFavoriteHotel);
-route.delete("/favorites/tours/:id", deleteFavoriteTour);
+router.get("/favorites/hotels", auth, getFavoriteHotel);
+router.get("/favorites/tours", auth, getFavoriteTour);
+router.post("/favorites/tours", auth, postFavoriteTour);
+router.post("/favorites/hotels", auth, postFavoriteHotel);
+router.delete("/favorites/hotels/:hotel_id", auth, deleteFavoriteHotel);
+router.delete("/favorites/tours/:tour_id", auth, deleteFavoriteTour);
 
-module.exports = route;
+module.exports = router;

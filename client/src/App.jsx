@@ -7,8 +7,10 @@ import Favorites from "./pages/Favorites";
 import HotelDetail from "./pages/HotelDetail";
 import Hotels from "./pages/Hotels";
 import Tours from "./pages/Tours";
-import Profile from "./pages/Profile";
+import Profile from "./pages/profile/Profile";
 import TourDetail from "./pages/TourDetail";
+import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
 
 function App() {
   const [initialTours, setInitialTours] = useState([]);
@@ -22,9 +24,13 @@ function App() {
 
   const [reviewsData, setReviewsData] = useState([]);
 
+  const [userData, setUserData] = useState(null);
+  const [userStatus, setUserStatus] = useState("loading");
+
   function handleAddNewFavoriteHotel(hotel_id) {
     fetch("http://localhost:3000/favorites/hotels", {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ hotel_id }),
     })
@@ -42,6 +48,7 @@ function App() {
   function handleAddNewFavoriteTour(tour_id) {
     fetch("http://localhost:3000/favorites/tours", {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ tour_id }),
     })
@@ -57,7 +64,10 @@ function App() {
   }
 
   function handleDeleteFavoriteHotel(id) {
-    fetch(`http://localhost:3000/favorites/hotels/${id}`, { method: "DELETE" })
+    fetch(`http://localhost:3000/favorites/hotels/${id}`, {
+      method: "DELETE",
+      credentials: "include",
+    })
       .then((res) => {
         if (res.ok) {
           setFavoriteHotels((favoriteHotels) =>
@@ -71,7 +81,10 @@ function App() {
   }
 
   function handleDeleteFavoriteTour(id) {
-    fetch(`http://localhost:3000/favorites/tours/${id}`, { method: "DELETE" })
+    fetch(`http://localhost:3000/favorites/tours/${id}`, {
+      method: "DELETE",
+      credentials: "include",
+    })
       .then((res) => {
         if (res.ok) {
           setFavoriteTours((favoriteTours) =>
@@ -85,17 +98,42 @@ function App() {
   }
 
   useEffect(() => {
+    fetch("http://localhost:3000/profile", {
+      credentials: "include",
+    })
+      .then((res) => {
+        if (!res.ok) {
+          setUserStatus("unauthorized");
+          throw new Error("error getting user data");
+        } else {
+          return res.json();
+        }
+      })
+      .then((data) => {
+        setUserData(data);
+        setUserStatus("authenticated");
+      })
+      .catch((err) => {
+        console.error("error: ", err);
+      });
+
     fetch("http://localhost:3000/hotels")
       .then((res) => {
         return res.json();
       })
       .then((data) => {
         setInitialHotels(data);
+      })
+      .catch((err) => {
+        console.error("error: ", err);
       });
 
     fetch("http://localhost:3000/tours")
       .then((res) => res.json())
-      .then((data) => setInitialTours(data));
+      .then((data) => setInitialTours(data))
+      .catch((err) => {
+        console.error("error: ", err);
+      });
 
     fetch(`http://localhost:3000/reviews`)
       .then((res) => {
@@ -110,7 +148,7 @@ function App() {
         console.error("error: ", err);
       });
 
-    fetch("http://localhost:3000/favorites/hotels")
+    fetch("http://localhost:3000/favorites/hotels", { credentials: "include" })
       .then((res) => {
         if (!res.ok) {
           throw new Error("get favorite hotels error");
@@ -123,7 +161,7 @@ function App() {
         console.error("get favorite hotels error: ", err);
       });
 
-    fetch("http://localhost:3000/favorites/tours")
+    fetch("http://localhost:3000/favorites/tours", { credentials: "include" })
       .then((res) => {
         if (!res.ok) {
           throw new Error("get favorite tours error");
@@ -139,13 +177,14 @@ function App() {
   return (
     <div className="app">
       <div className="app-container">
+        <Navigation userStatus={userStatus} />
         <Routes>
           <Route
             path="/"
             element={
               <>
                 <div className="header">
-                  <Navigation />
+                  {/* <Navigation /> */}
                   <Header
                     initialHotels={initialHotels}
                     initialTours={initialTours}
@@ -171,7 +210,7 @@ function App() {
             path="/favorites"
             element={
               <>
-                <Navigation />
+                {/* <Navigation /> */}
                 <Favorites
                   favoriteTours={favoriteTours}
                   favoriteHotels={favoriteHotels}
@@ -187,9 +226,7 @@ function App() {
             path="/hotels"
             element={
               <>
-                <div className="hotels-navigation">
-                  <Navigation />
-                </div>
+                <div className="hotels-navigation">{/* <Navigation /> */}</div>
                 <Hotels
                   initialHotels={initialHotels}
                   setInitialHotels={setInitialHotels}
@@ -205,9 +242,7 @@ function App() {
             path="/tours"
             element={
               <>
-                <div className="tours-navigation">
-                  <Navigation />
-                </div>
+                <div className="tours-navigation">{/* <Navigation /> */}</div>
 
                 <Tours
                   initialTours={initialTours}
@@ -226,6 +261,9 @@ function App() {
               <Profile
                 setInitialTours={setInitialTours}
                 setInitialHotels={setInitialHotels}
+                setUserData={setUserData}
+                userData={userData}
+                setUserStatus={setUserStatus}
               />
             }
           />
@@ -251,6 +289,21 @@ function App() {
                 setStarRating={setStarRating}
                 setHoveredRating={setHoveredRating}
                 setReviewsData={setReviewsData}
+              />
+            }
+          />
+          <Route
+            path="/login"
+            element={
+              <Login setUserData={setUserData} setUserStatus={setUserStatus} />
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <Register
+                setUserData={setUserData}
+                setUserStatus={setUserStatus}
               />
             }
           />
