@@ -40,7 +40,7 @@ function HotelCard({
             ) : (
               <>
                 <img src={Star} />
-                <p>{hotelAverageRating.toFixed(1)}</p>
+                <p>{Number(hotelAverageRating.toFixed(1))}</p>
               </>
             )}
           </div>
@@ -60,7 +60,7 @@ function HotelCard({
       </div>
       <hr />
       <div className="tour-card-info-price-price">
-        <p>{price} $</p>
+        <p>{Math.trunc(price)} $</p>
         <p>Night</p>
       </div>
       {children}

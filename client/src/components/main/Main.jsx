@@ -77,9 +77,9 @@ function Main({
                 key={tours.id}
                 name={tours.name}
                 country={tours.country}
-                groupSize={tours.groupSize}
-                minAge={tours.min_age}
-                maxAge={tours.max_age}
+                group_size={tours.group_size}
+                min_age={tours.min_age}
+                max_age={tours.max_age}
                 price={tours.price}
                 duration={tours.duration}
                 image_url={tours.image_url}

@@ -67,7 +67,7 @@ function TourCard({
       </div>
       <hr />
       <div className="tour-card-info-price-duration">
-        <p>{price} $</p>
+        <p>{Math.trunc(price)} $</p>
         <p>{duration} Days</p>
       </div>
       {children}
