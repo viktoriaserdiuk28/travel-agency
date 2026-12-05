@@ -12,8 +12,8 @@
   flex-direction: row;
   gap: 50px;
 }
-.hotel-container-filter form,
-.tour-container-filter form {
+.hotel-container-filter > form,
+.tour-container-filter > form {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -49,6 +49,10 @@
 .tour-card.catalog {
   height: 560px;
 }
+.hotel-card-edit-delete-button {
+  display: flex;
+  gap: 10px;
+}
 .hotel-card-buttons,
 .tour-card-buttons {
   display: flex;
@@ -56,7 +60,6 @@
   margin: 15px 0 0 0;
 }
 
-.hotel-card-delete-button button,
 .tour-card-delete-button button {
   background-color: #c06a53;
   height: 40px;

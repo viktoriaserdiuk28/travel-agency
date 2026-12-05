@@ -146,6 +146,7 @@ function ChooseDestination({ initialHotels, initialTours }) {
                 borderRadius="8px"
                 fontFamily="Poppins, sans-serif"
                 fontWeight="600"
+                type="submit"
               >
                 Search Hotels
               </Button>
@@ -182,6 +183,7 @@ function ChooseDestination({ initialHotels, initialTours }) {
                 borderRadius="8px"
                 fontFamily="Poppins, sans-serif"
                 fontWeight="600"
+                type="submit"
               >
                 Search Tours
               </Button>

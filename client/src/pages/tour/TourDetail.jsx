@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import Star from "../components/common/Star";
-import Button from "../components/common/Button.jsx";
-import Review from "../components/main/Review.jsx";
+import Star from "../../components/common/Star.jsx";
+import Button from "../../components/common/Button.jsx";
+import Review from "../../components/main/Review.jsx";
 // import Navigation from "../components/header/Navigation";
-import "./hotelTourDetail.css";
+import "../hotelTourDetail.css";
 
 function TourDetail({
   starRating,

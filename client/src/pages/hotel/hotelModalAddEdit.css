@@ -1,0 +1,68 @@
+.hotel-modal-overlay-add-edit {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  font-family: Poppins, sans-serif;
+}
+
+.hotel-modal-add-edit {
+  width: 90%;
+  max-width: 550px;
+  padding: 40px;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(83, 132, 192, 0.4);
+}
+.hotel-modal-info h2 {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.hotel-modal-info input {
+  border: 1px solid #c06a53;
+  padding: 5px;
+  border-radius: 10px;
+}
+.hotel-modal-info form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.hotel-modal-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0 0 0;
+}
+/* .hotel-modal p,
+.tour-modal p {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  font-family: Poppins, sans-serif;
+}
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 70px;
+  margin: 20px 0 0 0;
+}
+.modal-buttons button {
+  height: 40px;
+  width: 170px;
+  font-size: 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-family: Poppins, sans-serif;
+}
+
+.modal-delete-button {
+  background-color: #c06a53;
+}
+.modal-cancel-button {
+  background-color: #5384c0;
+} */

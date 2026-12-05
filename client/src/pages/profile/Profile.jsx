@@ -1,12 +1,12 @@
-import AddTour from "./AddTour";
-import AddHotel from "./AddHotel";
+import AddTour from "../tour/AddTour";
+
 import UserInfo from "./UserInfo";
 import Button from "../../components/common/Button";
 import { useNavigate } from "react-router-dom";
+import "./profile.css";
 
 function Profile({
   setInitialTours,
-  setInitialHotels,
   setUserData,
   userData,
   setUserStatus,
@@ -35,10 +35,10 @@ function Profile({
   }
 
   return (
-    <>
+    <div className="profile-container">
       <UserInfo setUserData={setUserData} userData={userData} />
       <AddTour setInitialTours={setInitialTours} />
-      <AddHotel setInitialHotels={setInitialHotels} />
+     
       <Button
         textColor="#000"
         bgColor="#c08b7d"
@@ -50,7 +50,7 @@ function Profile({
       >
         Log out
       </Button>
-    </>
+    </div>
   );
 }
 

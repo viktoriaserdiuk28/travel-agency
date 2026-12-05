@@ -4,11 +4,11 @@ import Navigation from "./components/header/Navigation";
 import { Routes, Route } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Favorites from "./pages/Favorites";
-import HotelDetail from "./pages/HotelDetail";
-import Hotels from "./pages/Hotels";
-import Tours from "./pages/Tours";
+import HotelDetail from "./pages/hotel/HotelDetail";
+import Hotels from "./pages/hotel/Hotels";
+import Tours from "./pages/tour/Tours";
 import Profile from "./pages/profile/Profile";
-import TourDetail from "./pages/TourDetail";
+import TourDetail from "./pages/tour/TourDetail";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 
@@ -260,7 +260,6 @@ function App() {
             element={
               <Profile
                 setInitialTours={setInitialTours}
-                setInitialHotels={setInitialHotels}
                 setUserData={setUserData}
                 userData={userData}
                 setUserStatus={setUserStatus}

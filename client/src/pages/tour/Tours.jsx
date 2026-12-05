@@ -1,10 +1,10 @@
-import TourCard from "../components/main/TourCard";
+import TourCard from "../../components/main/TourCard";
 import { Link, useSearchParams } from "react-router-dom";
 import { useState } from "react";
-import "./hotelsTours.css";
+import "../hotelsTours.css";
 import Modal from "react-modal";
 import Select from "react-select";
-import notFound from "../assets/icons/notFound.png";
+import notFound from "../../assets/icons/notFound.png";
 
 function Tours({
   initialTours,

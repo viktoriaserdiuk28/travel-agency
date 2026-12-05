@@ -1,10 +1,12 @@
 import { Link, useSearchParams } from "react-router-dom";
-import HotelCard from "../components/main/HotelCard";
-import "./hotelsTours.css";
+import HotelCard from "../../components/main/HotelCard";
+import "../hotelsTours.css";
 import Select from "react-select";
 import { useState } from "react";
 import Modal from "react-modal";
-import notFound from "../assets/icons/notFound.png";
+import notFound from "../../assets/icons/notFound.png";
+import HotelModal from "./HotelModal";
+import Button from "../../components/common/Button";
 
 function Hotels({
   initialHotels,
@@ -15,7 +17,9 @@ function Hotels({
   handleDeleteFavoriteHotel,
 }) {
   const [deletionId, setDeletionId] = useState(null);
-  const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isHotelFormOpen, setIsHotelFormOpen] = useState(false);
+  const [selectedModalHotel, setSelectedModalHotel] = useState(null); // null - add   object - edit
 
   const [searchParams] = useSearchParams();
   const city = searchParams.get("city");
@@ -91,8 +95,8 @@ function Hotels({
     }
   }
 
-  function handleModalIsOpen() {
-    setModalIsOpen(true);
+  function handleIsDeleteModalOpen() {
+    setIsDeleteModalOpen(true);
   }
 
   function handleDeleteHotels(id) {
@@ -102,7 +106,7 @@ function Hotels({
           setInitialHotels((hotels) =>
             hotels.filter((hotel) => hotel.id !== id),
           );
-          setModalIsOpen(false);
+          setIsDeleteModalOpen(false);
         } else {
           throw new Error("delete hotels fetch error");
         }
@@ -241,9 +245,31 @@ function Hotels({
               Apply filters
             </button>
           </form>
+
+          {isHotelFormOpen && (
+            <HotelModal
+              setIsHotelFormOpen={setIsHotelFormOpen}
+              selectedModalHotel={selectedModalHotel}
+              setSelectedModalHotel={setSelectedModalHotel}
+            />
+          )}
         </div>
 
         <div className="hotel-container-hotel-card">
+          <div className="hotel-container-hotel-card-button">
+            <Button
+              height="40px"
+              width="170px"
+              fontSize="16px"
+              borderRadius="8px"
+              fontWeight="600"
+              fontFamily="Poppins, sans-serif"
+              bgColor="#358B7D"
+              onClick={() => setIsHotelFormOpen(true)}
+            >
+              Add new hotel
+            </Button>
+          </div>
           {filteredHotels.length !== 0 ? (
             filteredHotels.map((hotels) => (
               <HotelCard
@@ -267,21 +293,39 @@ function Hotels({
                 type="hotel"
               >
                 <div className="hotel-card-buttons">
-                  <div className="hotel-card-delete-button">
-                    <button
+                  <div className="hotel-card-edit-delete-button">
+                    <Button
+                      bgColor="#c06a53"
+                      height="40px"
+                      width="170px"
+                      fontSize="16px"
+                      borderRadius="8px"
+                      fontWeight="600"
+                      fontFamily="Poppins, sans-serif"
                       onClick={() => {
                         setDeletionId(hotels.id);
-                        handleModalIsOpen();
+                        handleIsDeleteModalOpen();
                       }}
                     >
                       Delete
-                    </button>
+                    </Button>
+                    <Button
+                      bgColor="#C08B7D"
+                      height="40px"
+                      width="170px"
+                      fontSize="16px"
+                      borderRadius="8px"
+                      fontWeight="600"
+                      fontFamily="Poppins, sans-serif"
+                    >
+                      Edit
+                    </Button>
                   </div>
                   {deletionId !== null && deletionId === hotels.id && (
                     <Modal
                       className="hotel-modal"
                       overlayClassName="modal-overlay"
-                      isOpen={modalIsOpen}
+                      isOpen={isDeleteModalOpen}
                     >
                       <div>
                         <p>Are you sure you want to delete this hotel?</p>
@@ -300,7 +344,7 @@ function Hotels({
                           className="modal-cancel-button"
                           onClick={() => {
                             setDeletionId(null);
-                            setModalIsOpen(false);
+                            setIsDeleteModalOpen(false);
                           }}
                         >
                           Cancel
