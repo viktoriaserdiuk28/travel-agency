@@ -23,6 +23,11 @@
 
   font-family: Poppins, sans-serif;
 }
+.hotel-container-hotel-card-button,
+.tour-container-tour-card-button {
+  display: flex;
+  justify-content: flex-end;
+}
 
 .hotel-container-filter p,
 .tour-container-filter p {
@@ -49,7 +54,8 @@
 .tour-card.catalog {
   height: 560px;
 }
-.hotel-card-edit-delete-button {
+.hotel-card-edit-delete-button,
+.tour-card-edit-delete-button {
   display: flex;
   gap: 10px;
 }
@@ -60,15 +66,6 @@
   margin: 15px 0 0 0;
 }
 
-.tour-card-delete-button button {
-  background-color: #c06a53;
-  height: 40px;
-  width: 170px;
-  font-size: 16px;
-  border-radius: 8px;
-  font-weight: 600;
-  font-family: Poppins, sans-serif;
-}
 .hotel-card-details-link,
 .tour-card-details-link {
   display: flex;

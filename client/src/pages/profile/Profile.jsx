@@ -1,16 +1,9 @@
-import AddTour from "../tour/AddTour";
-
 import UserInfo from "./UserInfo";
 import Button from "../../components/common/Button";
 import { useNavigate } from "react-router-dom";
 import "./profile.css";
 
-function Profile({
-  setInitialTours,
-  setUserData,
-  userData,
-  setUserStatus,
-}) {
+function Profile({ setUserData, userData, setUserStatus }) {
   const navigate = useNavigate();
 
   function handleLogout() {
@@ -37,8 +30,7 @@ function Profile({
   return (
     <div className="profile-container">
       <UserInfo setUserData={setUserData} userData={userData} />
-      <AddTour setInitialTours={setInitialTours} />
-     
+
       <Button
         textColor="#000"
         bgColor="#c08b7d"

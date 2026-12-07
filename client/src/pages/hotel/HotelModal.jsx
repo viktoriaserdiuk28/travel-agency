@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./hotelModalAddEdit.css";
+import "../hotelTourModalAddEdit.css";
 import Button from "../../components/common/Button";
 function HotelModal({
   setInitialHotels,

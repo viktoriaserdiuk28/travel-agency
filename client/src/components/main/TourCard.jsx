@@ -48,7 +48,7 @@ function TourCard({
             ) : (
               <>
                 <img src={Star} />
-                <p>{tourAverageRating.toFixed(1)}</p>
+                <p>{Number(tourAverageRating.toFixed(1))}</p>
               </>
             )}
           </div>

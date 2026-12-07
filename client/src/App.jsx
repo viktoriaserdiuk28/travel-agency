@@ -259,7 +259,6 @@ function App() {
             path="/profile"
             element={
               <Profile
-                setInitialTours={setInitialTours}
                 setUserData={setUserData}
                 userData={userData}
                 setUserStatus={setUserStatus}

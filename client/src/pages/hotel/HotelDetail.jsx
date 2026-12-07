@@ -11,7 +11,7 @@ function HotelDetail({
   hoveredRating,
   setStarRating,
   setHoveredRating,
-  setReviewsData
+  setReviewsData,
 }) {
   const { id } = useParams();
   const [hotelReviews, setHotelReviews] = useState([]);

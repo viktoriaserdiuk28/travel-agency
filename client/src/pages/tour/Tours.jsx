@@ -1,10 +1,12 @@
 import TourCard from "../../components/main/TourCard";
 import { Link, useSearchParams } from "react-router-dom";
 import { useState } from "react";
+import Button from "../../components/common/Button";
 import "../hotelsTours.css";
 import Modal from "react-modal";
 import Select from "react-select";
 import notFound from "../../assets/icons/notFound.png";
+import TourModal from "./TourModal";
 
 function Tours({
   initialTours,
@@ -15,7 +17,9 @@ function Tours({
   handleDeleteFavoriteTour,
 }) {
   const [deletionId, setDeletionId] = useState(null);
-  const [modalIsOpen, setModalIsOpen] = useState(false);
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [isTourFormOpen, setIsTourFormOpen] = useState(false);
+  const [selectedModalTour, setSelectedModalTour] = useState(null); // null - add   object - edit
 
   const [searchParams] = useSearchParams();
   const country = searchParams.get("country");
@@ -99,7 +103,7 @@ function Tours({
   }
 
   function handleModalIsOpen() {
-    setModalIsOpen(true);
+    setIsDeleteModalOpen(true);
   }
 
   function handleToursDelete(id) {
@@ -287,9 +291,32 @@ function Tours({
               Apply filters
             </button>
           </form>
+
+          {isTourFormOpen && (
+            <TourModal
+              setIsTourFormOpen={setIsTourFormOpen}
+              selectedModalTour={selectedModalTour}
+              setSelectedModalTour={setSelectedModalTour}
+            />
+          )}
         </div>
 
         <div className="tour-container-tour-card">
+          <div className="tour-container-tour-card-button">
+            <Button
+              height="40px"
+              width="170px"
+              fontSize="16px"
+              borderRadius="8px"
+              fontWeight="600"
+              fontFamily="Poppins, sans-serif"
+              bgColor="#358B7D"
+              onClick={() => setIsTourFormOpen(true)}
+            >
+              Add new tour
+            </Button>
+          </div>
+
           {filteredTours.length !== 0 ? (
             filteredTours.map((tours) => (
               <TourCard
@@ -315,21 +342,39 @@ function Tours({
                 type="tour"
               >
                 <div className="tour-card-buttons">
-                  <div className="tour-card-delete-button">
-                    <button
+                  <div className="tour-card-edit-delete-button">
+                    <Button
+                      bgColor="#c06a53"
+                      height="40px"
+                      width="170px"
+                      fontSize="16px"
+                      borderRadius="8px"
+                      fontWeight="600"
+                      fontFamily="Poppins, sans-serif"
                       onClick={() => {
                         setDeletionId(tours.id);
                         handleModalIsOpen();
                       }}
                     >
                       Delete
-                    </button>
+                    </Button>
+                    <Button
+                      bgColor="#C08B7D"
+                      height="40px"
+                      width="170px"
+                      fontSize="16px"
+                      borderRadius="8px"
+                      fontWeight="600"
+                      fontFamily="Poppins, sans-serif"
+                    >
+                      Edit
+                    </Button>
                   </div>
                   {deletionId !== null && deletionId === tours.id && (
                     <Modal
                       className="tour-modal"
                       overlayClassName="modal-overlay"
-                      isOpen={modalIsOpen}
+                      isOpen={isDeleteModalOpen}
                     >
                       <div>
                         <p>Are you sure you want to delete this tour?</p>
@@ -348,7 +393,7 @@ function Tours({
                           className="modal-cancel-button"
                           onClick={() => {
                             setDeletionId(null);
-                            setModalIsOpen(false);
+                            setIsDeleteModalOpen(false);
                           }}
                         >
                           Cancel
