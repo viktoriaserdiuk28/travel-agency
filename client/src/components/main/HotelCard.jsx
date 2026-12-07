@@ -17,7 +17,11 @@ function HotelCard({
   type,
 }) {
   const cardClass =
-    variant === "catalog" ? "hotel-card catalog" : "hotel-card featured";
+    variant === "catalog"
+      ? "hotel-card catalog"
+      : variant === "favorite"
+        ? "hotel-card favorite"
+        : "hotel-card featured";
   return (
     <div className={cardClass}>
       <div className="hotel-card-img">
@@ -35,14 +39,15 @@ function HotelCard({
         <div className="hotel-card-info-name-rate">
           <p>{name}</p>
           <div className="hotel-card-info-rate">
-            {hotelAverageRating == null ? (
-              <p> No reviews yet</p>
-            ) : (
-              <>
-                <img src={Star} />
-                <p>{Number(hotelAverageRating.toFixed(1))}</p>
-              </>
-            )}
+            {variant !== "favorite" &&
+              (hotelAverageRating == null ? (
+                <p> No reviews yet</p>
+              ) : (
+                <>
+                  <img src={Star} />
+                  <p>{Number(hotelAverageRating.toFixed(1))}</p>
+                </>
+              ))}
           </div>
         </div>
 
@@ -52,11 +57,12 @@ function HotelCard({
             {country}, {city}
           </p>
         </div>
-
-        <div className="hotel-card-info-guests">
-          <p>Guests</p>
-          <p>{max_guests}</p>
-        </div>
+        {variant !== "favorite" && (
+          <div className="hotel-card-info-guests">
+            <p>Guests</p>
+            <p>{max_guests}</p>
+          </div>
+        )}
       </div>
       <hr />
       <div className="tour-card-info-price-price">

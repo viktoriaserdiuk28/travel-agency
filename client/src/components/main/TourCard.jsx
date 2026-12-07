@@ -20,7 +20,11 @@ function TourCard({
   type,
 }) {
   const cardClass =
-    variant === "catalog" ? "tour-card catalog" : "tour-card featured";
+    variant === "catalog"
+      ? "tour-card catalog"
+      : variant === "favorite"
+        ? "tour-card favorite"
+        : "tour-card featured";
   return (
     <div className={cardClass}>
       <div className="tour-card-img">
@@ -43,23 +47,26 @@ function TourCard({
         <div className="tour-card-info-name-rate">
           <p>{name}</p>
           <div className="tour-card-info-rate">
-            {tourAverageRating == null ? (
-              <p> No reviews yet</p>
-            ) : (
-              <>
-                <img src={Star} />
-                <p>{Number(tourAverageRating.toFixed(1))}</p>
-              </>
-            )}
+            {variant !== "favorite" &&
+              (tourAverageRating == null ? (
+                <p> No reviews yet</p>
+              ) : (
+                <>
+                  <img src={Star} />
+                  <p>{Number(tourAverageRating.toFixed(1))}</p>
+                </>
+              ))}
           </div>
         </div>
+        {variant !== "favorite" && (
+          <div className="tour-card-info-age">
+            <p>Age Range</p>
+            <p>
+              {min_age} - {max_age}
+            </p>
+          </div>
+        )}
 
-        <div className="tour-card-info-age">
-          <p>Age Range</p>
-          <p>
-            {min_age} - {max_age}
-          </p>
-        </div>
         <div className="tour-card-info-group">
           <p>Group Size</p>
           <p>{group_size}</p>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import Button from "../components/common/Button";
 import HotelCard from "../components/main/HotelCard";
 import "./favorites.css";
+import notFoundFavorites from "../assets/icons/notFoundFavorites.png";
 import TourCard from "../components/main/TourCard";
 
 function Favorites({
@@ -36,19 +37,25 @@ function Favorites({
         </Button>
       </div>
       {chosenList === "tours" && favoriteTours.length === 0 ? (
-        <p>Add tours to favorite</p>
+        <div className="favorite-tours-no-results">
+          <p>Add tours to favorite</p>
+          <img src={notFoundFavorites} alt="no results" />
+        </div>
       ) : chosenList === "hotels" && favoriteHotels.length === 0 ? (
-        <p>Add hotels to favorite</p>
+        <div className="favorite-hotels-no-results">
+          <p>Add hotels to favorite</p>
+          <img src={notFoundFavorites} alt="no results" />
+        </div>
       ) : chosenList === "tours" ? (
-        <div>
+        <div className="favorite-tour">
           {favoriteTours.map((tour) => (
             <TourCard
               key={tour.id}
               country={tour.country}
               image_url={tour.image_url}
+              group_size={tour.group_size}
               price={tour.price}
-              tourAverageRating={tour.hotelAverageRating}
-              variant="featured"
+              variant="favorite"
               children
               favoriteTours={favoriteTours}
               favoriteToursId={tour.tour_id}
@@ -60,7 +67,7 @@ function Favorites({
           ))}
         </div>
       ) : (
-        <div>
+        <div className="favorite-hotel">
           {favoriteHotels.map((hotel) => (
             <HotelCard
               key={hotel.id}
@@ -69,7 +76,7 @@ function Favorites({
               city={hotel.city}
               image_url={hotel.image_url}
               price={hotel.price}
-              variant="featured"
+              variant="favorite"
               children
               favoriteHotels={favoriteHotels}
               favoriteHotelsId={hotel.hotel_id}

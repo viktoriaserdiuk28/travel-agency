@@ -78,7 +78,6 @@ function HotelDetail({
 
   return (
     <div className="hotel-detail-container">
-
       <div className="hotel-detail-container-information">
         <div className="hotel-detail-container-img">
           <img src={hotelDetailData?.image_url} />

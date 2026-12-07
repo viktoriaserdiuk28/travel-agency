@@ -2,11 +2,32 @@
   width: 100%;
   max-width: 1540px;
   margin: 50px auto;
+  font-size: 18px;
+  font-family: Poppins, sans-serif;
 }
-
+.hotel-card.favorite,
+.tour-card.favorite {
+  margin: 20px 0 10px 0;
+  padding: 0 30px 0 30px;
+}
 .favorite-buttons {
   display: flex;
   justify-content: center;
   gap: 10px;
-
+}
+.favorite-tours-no-results,
+.favorite-hotels-no-results {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-weight: 600;
+  font-family: Poppins, sans-serif;
+  font-size: 22px;
+  align-items: center;
+  min-height: 300px;
+}
+.favorite-tours-no-results img,
+.favorite-hotels-no-results img {
+  width: 40px;
+  height: 40px;
 }

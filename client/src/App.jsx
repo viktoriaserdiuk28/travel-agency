@@ -41,7 +41,7 @@ function App() {
           return res.json();
         }
       })
-      .then((data) => setFavoriteHotels((favorite) => [...favorite, data]))
+      .then(() => getFavoriteHotels())
       .catch((err) => console.error("new favorite hotel fetch error: ", err));
   }
 
@@ -59,7 +59,7 @@ function App() {
           return res.json();
         }
       })
-      .then((data) => setFavoriteTours((favorite) => [...favorite, data]))
+      .then(() => getFavoriteTours())
       .catch((err) => console.error("new favorite tour fetch error: ", err));
   }
 
@@ -97,6 +97,34 @@ function App() {
       .catch((err) => console.error("error deleting favorite tours: ", err));
   }
 
+  function getFavoriteHotels() {
+    fetch("http://localhost:3000/favorites/hotels", { credentials: "include" })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("get favorite hotels error");
+        } else {
+          return res.json();
+        }
+      })
+      .then((data) => setFavoriteHotels(data))
+      .catch((err) => {
+        console.error("get favorite hotels error: ", err);
+      });
+  }
+  function getFavoriteTours() {
+    fetch("http://localhost:3000/favorites/tours", { credentials: "include" })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("get favorite tours error");
+        } else {
+          return res.json();
+        }
+      })
+      .then((data) => setFavoriteTours(data))
+      .catch((err) => {
+        console.error("get favorite tours error: ", err);
+      });
+  }
   useEffect(() => {
     fetch("http://localhost:3000/profile", {
       credentials: "include",
@@ -147,32 +175,8 @@ function App() {
       .catch((err) => {
         console.error("error: ", err);
       });
-
-    fetch("http://localhost:3000/favorites/hotels", { credentials: "include" })
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("get favorite hotels error");
-        } else {
-          return res.json();
-        }
-      })
-      .then((data) => setFavoriteHotels(data))
-      .catch((err) => {
-        console.error("get favorite hotels error: ", err);
-      });
-
-    fetch("http://localhost:3000/favorites/tours", { credentials: "include" })
-      .then((res) => {
-        if (!res.ok) {
-          throw new Error("get favorite tours error");
-        } else {
-          return res.json();
-        }
-      })
-      .then((data) => setFavoriteTours(data))
-      .catch((err) => {
-        console.error("get favorite tours error: ", err);
-      });
+    getFavoriteHotels();
+    getFavoriteTours();
   }, []);
   return (
     <div className="app">
@@ -212,8 +216,6 @@ function App() {
                 <Favorites
                   favoriteTours={favoriteTours}
                   favoriteHotels={favoriteHotels}
-                  setFavoriteTours={setFavoriteTours}
-                  setFavoriteHotels={setFavoriteHotels}
                   handleDeleteFavoriteHotel={handleDeleteFavoriteHotel}
                   handleDeleteFavoriteTour={handleDeleteFavoriteTour}
                 />
