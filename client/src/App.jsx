@@ -184,7 +184,6 @@ function App() {
             element={
               <>
                 <div className="header">
-                  {/* <Navigation /> */}
                   <Header
                     initialHotels={initialHotels}
                     initialTours={initialTours}
@@ -210,7 +209,6 @@ function App() {
             path="/favorites"
             element={
               <>
-                {/* <Navigation /> */}
                 <Favorites
                   favoriteTours={favoriteTours}
                   favoriteHotels={favoriteHotels}
@@ -226,7 +224,6 @@ function App() {
             path="/hotels"
             element={
               <>
-                <div className="hotels-navigation">{/* <Navigation /> */}</div>
                 <Hotels
                   initialHotels={initialHotels}
                   setInitialHotels={setInitialHotels}
@@ -242,8 +239,6 @@ function App() {
             path="/tours"
             element={
               <>
-                <div className="tours-navigation">{/* <Navigation /> */}</div>
-
                 <Tours
                   initialTours={initialTours}
                   setInitialTours={setInitialTours}

@@ -3,7 +3,6 @@ import { useParams } from "react-router-dom";
 import Star from "../../components/common/Star.jsx";
 import Button from "../../components/common/Button.jsx";
 import Review from "../../components/main/Review.jsx";
-// import Navigation from "../components/header/Navigation";
 import "../hotelTourDetail.css";
 
 function TourDetail({
@@ -78,9 +77,6 @@ function TourDetail({
   }, [id]);
   return (
     <div className="tour-detail-container">
-      {/* <div className="tour-detail-container-navigation">
-        <Navigation />
-      </div> */}
 
       <div className="tour-detail-container-information">
         <div className="tour-detail-container-img">

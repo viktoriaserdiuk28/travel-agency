@@ -295,6 +295,7 @@ function Tours({
           {isTourFormOpen && (
             <TourModal
               setIsTourFormOpen={setIsTourFormOpen}
+              setInitialTours={setInitialTours}
               selectedModalTour={selectedModalTour}
               setSelectedModalTour={setSelectedModalTour}
             />

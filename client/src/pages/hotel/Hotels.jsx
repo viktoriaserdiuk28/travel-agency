@@ -249,6 +249,7 @@ function Hotels({
           {isHotelFormOpen && (
             <HotelModal
               setIsHotelFormOpen={setIsHotelFormOpen}
+              setInitialHotels={setInitialHotels}
               selectedModalHotel={selectedModalHotel}
               setSelectedModalHotel={setSelectedModalHotel}
             />
