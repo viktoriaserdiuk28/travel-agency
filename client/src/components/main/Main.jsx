@@ -5,7 +5,6 @@ import TrendingDestination from "./TrendingDestination";
 // import TestHotel from "../../assets/images/testHotel.png";
 import Reviews from "./Reviews";
 import "../main/main.css";
-import Footer from "../footer/Footer";
 import { Link } from "react-router-dom";
 
 function Main({
@@ -129,7 +128,6 @@ function Main({
       </div>
       <TrendingDestination />
       <Reviews />
-      <Footer />
     </div>
   );
 }

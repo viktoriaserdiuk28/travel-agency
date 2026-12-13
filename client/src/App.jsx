@@ -8,9 +8,11 @@ import HotelDetail from "./pages/hotel/HotelDetail";
 import Hotels from "./pages/hotel/Hotels";
 import Tours from "./pages/tour/Tours";
 import Profile from "./pages/profile/Profile";
+import Footer from "./components/footer/Footer";
 import TourDetail from "./pages/tour/TourDetail";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
+import "./app.css";
 
 function App() {
   const [initialTours, setInitialTours] = useState([]);
@@ -304,6 +306,9 @@ function App() {
           />
         </Routes>
       </div>
+      <footer>
+        <Footer />
+      </footer>
     </div>
   );
 }
