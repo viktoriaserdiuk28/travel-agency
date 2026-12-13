@@ -289,11 +289,6 @@
   display: flex;
   justify-content: space-between;
 }
-.reviews-container-info-button {
-  margin: 37px 0 0 0;
-  display: flex;
-  gap: 20px;
-}
 .reviews-prev-button {
   background: url("../../assets/icons/leftPinkArrow.png") 50% no-repeat;
 }

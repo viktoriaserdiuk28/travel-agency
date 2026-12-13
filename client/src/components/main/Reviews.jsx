@@ -1,18 +1,11 @@
 import { useEffect } from "react";
-import Button from "../common/Button";
+// import Button from "../common/Button";
 import Review from "./Review";
 import { useState } from "react";
+import ReviewButton from "../common/ReviewButton";
 function Reviews() {
   const [allReviews, setAllReviews] = useState([]);
   const [reviewIndex, setReviewIndex] = useState(0);
-  function handleNextReviewIndex() {
-    if (allReviews.length - 4 > reviewIndex) {
-      setReviewIndex((reviewIndex) => reviewIndex + 1);
-    }
-  }
-  function handlePrevReviewIndex() {
-    setReviewIndex((reviewIndex) => reviewIndex - 1);
-  }
 
   useEffect(() => {
     fetch("http://localhost:3000/reviews")
@@ -41,22 +34,11 @@ function Reviews() {
         </div>
 
         <div className="reviews-container-info-button">
-          <Button
-            width="64px"
-            height="64px"
-            border="1px solid #C08B7D"
-            borderRadius="12px"
-            className="reviews-prev-button"
-            onClick={reviewIndex !== 0 ? handlePrevReviewIndex : undefined}
-          ></Button>
-          <Button
-            width="64px"
-            height="64px"
-            border="1px solid #C08B7D"
-            borderRadius="12px"
-            className="reviews-next-button"
-            onClick={handleNextReviewIndex}
-          ></Button>
+          <ReviewButton
+            setReviewIndex={setReviewIndex}
+            reviewIndex={reviewIndex}
+            allReviews={allReviews}
+          />
         </div>
       </div>
 

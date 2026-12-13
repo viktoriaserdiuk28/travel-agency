@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Star from "../../components/common/Star.jsx";
 import "../hotelTourDetail.css";
+import ReviewButton from "../../components/common/ReviewButton.jsx";
 import Button from "../../components/common/Button.jsx";
 import Review from "../../components/main/Review.jsx";
 
@@ -17,6 +18,8 @@ function HotelDetail({
 
   const [newReviewText, setNewReviewText] = useState("");
   const [hotelDetailData, setHotelDetailData] = useState(null);
+
+  const [reviewIndex, setReviewIndex] = useState(0);
 
   function handleReviewText(value) {
     setNewReviewText(value);
@@ -133,11 +136,22 @@ function HotelDetail({
         </div>
       </div>
       <div className="hotel-detail-container-reviews">
-        {hotelReviews?.map((review) => (
-          <div key={review.id} className="hotel-detail-container-review">
-            <Review review={review} />
+        {hotelReviews.length > 4 && (
+          <div className="hotel-detail-container-review-button">
+            <ReviewButton
+              setReviewIndex={setReviewIndex}
+              reviewIndex={reviewIndex}
+              allReviews={hotelReviews}
+            />
           </div>
-        ))}
+        )}
+
+        <div className="hotel-details-reviews">
+          {[...hotelReviews]
+            .sort((a, b) => b.rating - a.rating)
+            .map((review) => <Review key={review.id} review={review} />)
+            .slice(reviewIndex, reviewIndex + 4)}
+        </div>
       </div>
     </div>
   );

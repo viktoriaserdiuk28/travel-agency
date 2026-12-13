@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import Star from "../../components/common/Star.jsx";
 import Button from "../../components/common/Button.jsx";
 import Review from "../../components/main/Review.jsx";
+import ReviewButton from "../../components/common/ReviewButton.jsx";
 import "../hotelTourDetail.css";
 
 function TourDetail({
@@ -17,6 +18,8 @@ function TourDetail({
 
   const [newReviewText, setNewReviewText] = useState("");
   const [tourDetailData, setTourDetailData] = useState(null);
+
+  const [reviewIndex, setReviewIndex] = useState(0);
 
   function handleReviewText(value) {
     setNewReviewText(value);
@@ -143,11 +146,22 @@ function TourDetail({
         </div>
       </div>
       <div className="tour-detail-container-reviews">
-        {tourReviews?.map((review) => (
-          <div key={review.id} className="tour-detail-container-review">
-            <Review review={review} />
+        {tourReviews.length > 4 && (
+          <div className="tour-detail-container-review-button">
+            <ReviewButton
+              setReviewIndex={setReviewIndex}
+              reviewIndex={reviewIndex}
+              allReviews={tourReviews}
+            />
           </div>
-        ))}
+        )}
+
+        <div className="hotel-details-reviews">
+          {[...tourReviews]
+            .sort((a, b) => b.rating - a.rating)
+            .map((review) => <Review key={review.id} review={review} />)
+            .slice(reviewIndex, reviewIndex + 4)}
+        </div>
       </div>
     </div>
   );
