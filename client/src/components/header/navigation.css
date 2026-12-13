@@ -1,34 +1,72 @@
-/* ----------------Navigation------------------ */
 .navigation-container {
   display: flex;
   justify-content: space-between;
-  max-height: 76px;
-  background-color: rgba(255, 255, 255, 0.4);
-  border-radius: 15px;
+  align-items: center;
+  min-height: 80px;
+  padding: 0 50px;
+  background-color: #f8f4f1;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 3px 15px rgba(40, 56, 65, 0.08);
   font-family: "Poppins", sans-serif;
-  font-style: normal;
 }
-
+.header-logo img {
+  height: 20px;
+}
 .header-navigation ul {
   display: flex;
-  justify-content: space-between;
-  gap: 55px;
-  padding: 25px 0 25px 0;
-  cursor: pointer;
+  align-items: center;
+  gap: 45px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.header-navigation a {
+  position: relative;
   color: #283841;
+  text-decoration: none;
   font-size: 16px;
+  font-weight: 500;
+  transition: color 0.2s ease;
 }
-.header-navigation ul li:hover {
-  font-weight: 600;
-  font-size: 16px;
+.header-navigation a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background-color: #c08b7d;
+  transition: width 0.2s ease;
 }
-.navigation-button {
+.header-navigation a:hover {
+  color: #c08b7d;
+}
+.header-navigation a:hover::after {
+  width: 100%;
+}
+.navigation-button div {
   display: flex;
-  justify-content: space-between;
-  gap: 100px;
-  padding: 15px 50px 15px 15px;
+  align-items: center;
+  gap: 15px;
+}
+.navigation-button a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #283841;
+  text-decoration: none;
+}
+.navigation-button button {
+  cursor: pointer;
+}
+.navigation-button button:hover {
+  transform: translateY(-2px);
 }
 .navigation-favorites-heart {
-  height: 50px;
-  width: 50px;
+  width: 27px;
+  height: 27px;
+  transition: transform 0.2s ease;
+}
+.navigation-favorites-heart:hover {
+  transform: scale(1.15);
 }

@@ -53,23 +53,22 @@ function Navigation({ userStatus }) {
         ) : (
           <div>
             <Button
-              textColor="#283841"
               height="48px"
               width="132px"
-              fontSize="16px"
+              fontSize="15px"
               borderRadius="10px"
-              fontWeight="600"
+              fontWeight="500"
+              border="1px solid #c08b7d"
             >
               <Link to="/login">Log in</Link>
             </Button>
             <Button
-              textColor="#FFFFFF"
               bgColor="#C08B7D"
               height="48px"
               width="132px"
-              fontSize="16px"
+              fontSize="15px"
               borderRadius="10px"
-              fontWeight="600"
+              fontWeight="500"
             >
               <Link to="/register">Sign up</Link>
             </Button>
