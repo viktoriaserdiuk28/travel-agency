@@ -32,7 +32,7 @@ async function getReviews(req, res) {
 }
 
 async function postReview(req, res) {
-  const user_id = 1;
+  const { id: user_id } = req.user;
   const url = req.path;
   const id = Number(req.params.id);
   const { text, rating } = req.body;

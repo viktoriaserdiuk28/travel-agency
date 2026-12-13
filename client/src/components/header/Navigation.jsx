@@ -16,7 +16,7 @@ function Navigation({ userStatus }) {
           <li>
             <Link to="/">Home</Link>
           </li>
-          <li>About</li>
+          {/* <li>About</li> */}
           <li>
             <Link to="/hotels">Hotels</Link>
           </li>

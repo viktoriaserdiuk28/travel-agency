@@ -27,6 +27,7 @@ function HotelDetail({
 
     fetch(`http://localhost:3000/hotels/${id}/reviews`, {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: newReviewText, rating: starRating }),
     })
@@ -122,6 +123,7 @@ function HotelDetail({
                 width="200px"
                 borderRadius="20px"
                 fontWeight="600"
+                type="submit"
                 className="hotel-detail-container-new-review-button"
               >
                 Save review

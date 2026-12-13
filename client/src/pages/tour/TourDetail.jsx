@@ -27,6 +27,7 @@ function TourDetail({
 
     fetch(`http://localhost:3000/tours/${id}/reviews`, {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text: newReviewText, rating: starRating }),
     })
@@ -77,7 +78,6 @@ function TourDetail({
   }, [id]);
   return (
     <div className="tour-detail-container">
-
       <div className="tour-detail-container-information">
         <div className="tour-detail-container-img">
           <img src={tourDetailData?.image_url} />
@@ -133,6 +133,7 @@ function TourDetail({
                 width="200px"
                 borderRadius="20px"
                 fontWeight="600"
+                type="submit"
                 className="tour-detail-container-new-review-button"
               >
                 Save review
