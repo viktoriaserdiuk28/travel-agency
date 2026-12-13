@@ -12,7 +12,10 @@ Work in Progress
 
 - Explore available tours and hotels.
 - View detailed information about each tour and hotel.
+- Search, filter, and sort available tours and hotels.
+- User registration and authentication using cookies.
 - Create and remove tours and hotel listings.
+- Add and remove tours and hotels from favorites.
 - Submit reviews through a form.
 - Read customer reviews on the homepage.
 - View reviews on individual tour and hotel pages.
